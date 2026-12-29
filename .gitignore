@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.vite/
+
+# Secrets and local settings (the .env.example files are safe to share)
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Editors and operating systems
+.vscode/
+.idea/
+.claude/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Only the photos the site uses (client/public) are shared
+*.jpg
+*.jpeg
+*.png
+*.webp
+!client/public/**/*.webp
+!client/public/og-image.png
+
+# Old résumé backup
+client/originals/*_old.pdf

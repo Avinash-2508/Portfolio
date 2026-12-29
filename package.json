@@ -1,0 +1,15 @@
+{
+  "name": "avinash-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Portfolio of Avinash Ponneboina: React + Tailwind front end, Express + PostgreSQL API",
+  "scripts": {
+    "setup": "npm install && cd client && npm install && cd ../server && npm install",
+    "dev": "concurrently -n api,web -c magenta,cyan \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "build": "npm run build --prefix client",
+    "start": "npm start --prefix server"
+  },
+  "devDependencies": {
+    "concurrently": "9.1.2"
+  }
+}

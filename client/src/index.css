@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-card: var(--card);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-sage: var(--sage);
+  --color-ink: #0d0c0b;
+  --color-paper: #f4efe7;
+
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-hand: "Caveat Brush", cursive;
+}
+
+:root {
+  --bg: #f4efe7;
+  --fg: #151311;
+  --muted: #6d665d;
+  --card: #fffdf9;
+  --line: rgba(21, 19, 17, 0.12);
+  --accent: #ff5a1f;
+  --sage: #2f6b4f;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0d0c0b;
+  --fg: #f2ede4;
+  --muted: #9b938a;
+  --card: #171513;
+  --line: rgba(242, 237, 228, 0.12);
+  --accent: #ff6a2b;
+  --sage: #a3d6b6;
+  color-scheme: dark;
+}
+
+html {
+  overflow-x: clip;
+  background: var(--bg);
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+::selection {
+  background: var(--accent);
+  color: #0d0c0b;
+}
+
+/* Slim scrollbar: a rounded accent thumb floating on the page background, no arrows */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--fg) 22%, transparent);
+  border: 3px solid var(--bg);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover,
+::-webkit-scrollbar-thumb:active {
+  background: var(--accent);
+}
+::-webkit-scrollbar-button {
+  display: none;
+}
+::-webkit-scrollbar-corner {
+  background: var(--bg);
+}
+/* Firefox has no ::-webkit-scrollbar, so it gets the standard properties instead
+   (newer Chrome would let these override the custom styles above) */
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--fg) 25%, transparent) var(--bg);
+  }
+}
+
+/* Lenis smooth scroll */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* Hide the native cursor only when the custom one is active */
+@media (pointer: fine) {
+  html.has-cursor, html.has-cursor * { cursor: none !important; }
+  /* Text fields keep the normal I-beam so typing feels right */
+  html.has-cursor input:not([type='submit']):not([type='button']),
+  html.has-cursor textarea,
+  html.has-cursor [contenteditable='true'] { cursor: text !important; }
+}
+
+/* Visitors who ask their OS for less motion get still versions of the CSS loops */
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-marquee-rev,
+  .animate-spin-slow,
+  .animate-ping,
+  .animate-pulse { animation: none !important; }
+}
+
+@keyframes marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+.animate-marquee,
+.animate-marquee-rev { will-change: transform; }
+.animate-marquee { animation: marquee 40s linear infinite; }
+.animate-marquee-rev { animation: marquee 40s linear infinite reverse; }
+
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.animate-spin-slow { animation: spin-slow 18s linear infinite; }
+
+@keyframes blink { 50% { opacity: 0; } }
+.caret { animation: blink 1s steps(1) infinite; }
+
+/* Spotlight that follows the mouse on cards */
+.spotlight {
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 18%, transparent), transparent 60%);
+}
+
+.outline-text {
+  -webkit-text-stroke: 1.5px var(--fg);
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee, .animate-marquee-rev, .animate-spin-slow { animation: none; }
+}
